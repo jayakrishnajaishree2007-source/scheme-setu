@@ -17,7 +17,7 @@ const SIDEBAR_ITEMS = [
   { label: "Payment Status", href: "/student/payment", icon: "pay" },
   { label: "Grievance", href: "/student/grievance", icon: "grievance" },
   { label: "Notifications", href: "/student/notifications", icon: "bell" },
-  { label: "API Keys", href: "/student/api-keys", icon: "key" },
+  { label: "API Keys", href: "/api-keys", icon: "key" },
   { label: "Help & FAQ", href: "/student/help", icon: "help" },
 ];
 
