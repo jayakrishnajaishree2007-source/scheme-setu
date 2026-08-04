@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
+import { DemoKeyOverlay } from "./DemoKeyOverlay";
 
 const PUBLIC_NAV = [
   { label: "Home", href: "/" },
@@ -146,7 +147,10 @@ export function PublicHeader() {
               </Link>
             );
           })}
-          <div className="ml-auto flex items-stretch">
+          <div className="ml-auto flex items-stretch gap-1">
+            <div className="flex items-center px-1">
+              <DemoKeyOverlay />
+            </div>
             <button
               onClick={() => router.push("/student/login")}
               className="px-3.5 py-2.5 text-[12.5px] font-semibold bg-[#16a34a] hover:bg-[#15803d] flex items-center gap-1.5"

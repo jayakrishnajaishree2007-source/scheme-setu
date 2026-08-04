@@ -15,40 +15,40 @@ export function PublicFooter() {
         <div>
           <div className="font-bold text-[#1e3a8a] uppercase text-[11px] tracking-wider mb-2 border-b border-slate-300 pb-1">Quick Links</div>
           <ul className="space-y-1.5 text-slate-700">
-            <li><Link className="nsp-link" href="/">Home</Link></li>
-            <li><Link className="nsp-link" href="/about">About</Link></li>
-            <li><Link className="nsp-link" href="/schemes">Schemes</Link></li>
-            <li><Link className="nsp-link" href="/student/login">Student Login</Link></li>
-            <li><Link className="nsp-link" href="/track">Track Application</Link></li>
+            <li key="ql-home"><Link className="nsp-link" href="/">Home</Link></li>
+            <li key="ql-about"><Link className="nsp-link" href="/about">About</Link></li>
+            <li key="ql-schemes"><Link className="nsp-link" href="/schemes">Schemes</Link></li>
+            <li key="ql-login"><Link className="nsp-link" href="/student/login">Student Login</Link></li>
+            <li key="ql-track"><Link className="nsp-link" href="/track">Track Application</Link></li>
           </ul>
         </div>
         <div>
           <div className="font-bold text-[#1e3a8a] uppercase text-[11px] tracking-wider mb-2 border-b border-slate-300 pb-1">Student</div>
           <ul className="space-y-1.5 text-slate-700">
-            <li><Link className="nsp-link" href="/student/register">New Registration</Link></li>
-            <li><Link className="nsp-link" href="/student/login">Login</Link></li>
-            <li><Link className="nsp-link" href="/student/profile">My Profile</Link></li>
-            <li><Link className="nsp-link" href="/student/schemes">Scholarship Schemes</Link></li>
-            <li><Link className="nsp-link" href="/student/grievance">Grievance</Link></li>
+            <li key="st-reg"><Link className="nsp-link" href="/student/register">New Registration</Link></li>
+            <li key="st-login"><Link className="nsp-link" href="/student/login">Login</Link></li>
+            <li key="st-profile"><Link className="nsp-link" href="/student/profile">My Profile</Link></li>
+            <li key="st-schemes"><Link className="nsp-link" href="/student/schemes">Scholarship Schemes</Link></li>
+            <li key="st-grievance"><Link className="nsp-link" href="/student/grievance">Grievance</Link></li>
           </ul>
         </div>
         <div>
           <div className="font-bold text-[#1e3a8a] uppercase text-[11px] tracking-wider mb-2 border-b border-slate-300 pb-1">Help</div>
           <ul className="space-y-1.5 text-slate-700">
-            <li><Link className="nsp-link" href="/faq">FAQ</Link></li>
-            <li><Link className="nsp-link" href="/contact">Contact Us</Link></li>
-            <li><Link className="nsp-link" href="/about">User Manual &amp; Guidelines (Demo)</Link></li>
-            <li><Link className="nsp-link" href="/api-explorer">API Explorer (Demo)</Link></li>
-            <li><Link className="nsp-link" href="/api-keys">API Keys (Demo)</Link></li>
+            <li key="h-faq"><Link className="nsp-link" href="/faq">FAQ</Link></li>
+            <li key="h-contact"><Link className="nsp-link" href="/contact">Contact Us</Link></li>
+            <li key="h-manual"><Link className="nsp-link" href="/about">User Manual &amp; Guidelines (Demo)</Link></li>
+            <li key="h-api"><Link className="nsp-link" href="/api-explorer">API Explorer (Demo)</Link></li>
+            <li key="h-keys"><Link className="nsp-link" href="/api-keys">API Keys (Demo)</Link></li>
           </ul>
         </div>
         <div>
           <div className="font-bold text-[#1e3a8a] uppercase text-[11px] tracking-wider mb-2 border-b border-slate-300 pb-1">External (Demo)</div>
           <ul className="space-y-1.5 text-slate-700">
-            <li><a className="nsp-link" href="#pfms" onClick={(e) => e.preventDefault()}>Demo PFMS</a></li>
-            <li><a className="nsp-link" href="#aadhaar" onClick={(e) => e.preventDefault()}>Demo Aadhaar (Mock)</a></li>
-            <li><a className="nsp-link" href="#ugc" onClick={(e) => e.preventDefault()}>Demo UGC</a></li>
-            <li><a className="nsp-link" href="#aicte" onClick={(e) => e.preventDefault()}>Demo AICTE</a></li>
+            <li key="e-pfms"><a className="nsp-link" href="#pfms" onClick={(e) => e.preventDefault()}>Demo PFMS</a></li>
+            <li key="e-aadhaar"><a className="nsp-link" href="#aadhaar" onClick={(e) => e.preventDefault()}>Demo Aadhaar (Mock)</a></li>
+            <li key="e-ugc"><a className="nsp-link" href="#ugc" onClick={(e) => e.preventDefault()}>Demo UGC</a></li>
+            <li key="e-aicte"><a className="nsp-link" href="#aicte" onClick={(e) => e.preventDefault()}>Demo AICTE</a></li>
           </ul>
         </div>
         <div>

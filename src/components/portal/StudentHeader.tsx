@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePortal } from "@/context/PortalContext";
+import { DemoKeyOverlay } from "./DemoKeyOverlay";
 
 export function StudentHeader({ onToggleSidebar }: { onToggleSidebar: () => void }) {
   const router = useRouter();
@@ -24,7 +25,11 @@ export function StudentHeader({ onToggleSidebar }: { onToggleSidebar: () => void
       <div className="bg-[#0b1c4d] text-white text-[10.5px]">
         <div className="max-w-full px-3 py-1 flex items-center justify-between gap-2">
           <span className="truncate">Government of India (Demo) | Ministry of Education (Demo) | Student Portal</span>
-          <span className="hidden sm:inline">Last Login: 04 Aug 2026, 09:00 AM</span>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline">Last Login: 04 Aug 2026, 09:00 AM</span>
+            <span className="text-white/40 hidden md:inline">|</span>
+            <DemoKeyOverlay />
+          </div>
         </div>
       </div>
       <div className="px-3 py-2 flex items-center gap-3">

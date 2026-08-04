@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { PortalProvider } from "@/context/PortalContext";
-import { DemoKeyOverlay } from "@/components/portal/DemoKeyOverlay";
 
 export const metadata: Metadata = {
   title:
@@ -18,10 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <PortalProvider>
-          {children}
-          <DemoKeyOverlay />
-        </PortalProvider>
+        <PortalProvider>{children}</PortalProvider>
       </body>
     </html>
   );
