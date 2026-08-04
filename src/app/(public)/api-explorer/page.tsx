@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/portal/Breadcrumb";
 import { PageHeader } from "@/components/portal/PageHeader";
@@ -182,14 +182,19 @@ const ENDPOINTS: Endpoint[] = [
   },
 ];
 
-const BASE = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
-
 export default function ApiExplorerPage() {
   const [key, setKey] = useState("");
   const [admin, setAdmin] = useState("");
   const [active, setActive] = useState<number | null>(0);
   const [testResp, setTestResp] = useState<{ idx: number; status: number; body: any } | null>(null);
   const [testing, setTesting] = useState(false);
+  // Computed only on the client to avoid a server/client mismatch
+  // (server thinks the origin is localhost, the iframe thinks it's the
+  // e2b preview host).
+  const [base, setBase] = useState("");
+  useEffect(() => {
+    setBase(window.location.origin);
+  }, []);
 
   const tryCall = async (e: Endpoint, idx: number) => {
     if (!key && !e.path.includes("/health") && !e.path.includes("/admin/keys")) {
@@ -199,7 +204,7 @@ export default function ApiExplorerPage() {
     setTesting(true);
     setTestResp(null);
     try {
-      const url = new URL(BASE + e.path);
+      const url = new URL((base || window.location.origin) + e.path);
       // For try-it, use the example body or empty
       const init: RequestInit = {
         method: e.method,
@@ -273,7 +278,9 @@ export default function ApiExplorerPage() {
           <div className="nsp-card-header">Base URL</div>
           <div className="nsp-card-body text-[12.5px]">
             <p className="text-slate-600 mb-1">Use this in all requests:</p>
-            <code className="block bg-slate-100 border border-slate-300 px-2 py-1.5 font-mono text-[12px] break-all">{BASE}</code>
+            <code className="block bg-slate-100 border border-slate-300 px-2 py-1.5 font-mono text-[12px] break-all">
+              {base || <span className="text-slate-400">Detecting...</span>}
+            </code>
           </div>
         </section>
       </div>
