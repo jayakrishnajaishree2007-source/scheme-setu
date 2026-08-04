@@ -39,6 +39,7 @@ export function PublicFooter() {
             <li><Link className="nsp-link" href="/contact">Contact Us</Link></li>
             <li><Link className="nsp-link" href="/about">User Manual (Demo)</Link></li>
             <li><Link className="nsp-link" href="/about">Guidelines (Demo)</Link></li>
+            <li><Link className="nsp-link" href="/api-explorer">API Explorer (Demo)</Link></li>
           </ul>
         </div>
         <div>

@@ -117,13 +117,19 @@ src/
     (public)/            # Public pages (uses PublicHeader + PublicFooter)
       page.tsx           # Home
       about/             schemes/  schemes/[id]/  track/  contact/  faq/
+      api-explorer/      # Live API docs with Try-it
     student/             # Student portal (uses StudentHeader + StudentSidebar)
       layout.tsx         # Auth gate
       login/  register/  # Public student pages
       page.tsx           # Dashboard
       profile/  schemes/  eligibility/  apply/
       applications/  applications/[id]/
-      renewal/  documents/  payment/  grievance/  notifications/  help/  logout/
+      renewal/  documents/  payment/  grievance/  notifications/  help/
+      api-keys/          # Mint / revoke API keys (UI for the API)
+    api/v1/              # Demo REST API for external software
+      health/  schemes/  schemes/[id]/
+      applications/  applications/[id]/
+      admin/keys/        # Mint + list + revoke API keys
     globals.css          # NSP design system
     layout.tsx           # Root
   components/portal/
@@ -134,8 +140,64 @@ src/
     PortalContext.tsx    # State + localStorage persistence
   lib/
     portal/data.ts       # 12 schemes, demo student, applications, etc.
+    portal/apiStore.ts   # JSON-file storage + API key auth for the demo API
     utils.ts             # cn(), formatDate(), classFromStatus()
 ```
+
+---
+
+## 🔌 Demo REST API (`/api/v1`)
+
+The portal exposes a small REST API so an external script (your friend's software, a CI job, etc.) can list schemes and submit applications on behalf of students. **All endpoints (except `/health`) require an API key in the `X-API-Key` header.**
+
+### Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET`  | `/api/v1/health` | Health check (no auth) |
+| `GET`  | `/api/v1/schemes` | List schemes. Optional query: `category`, `type`, `level`, `status`, `eligibleFor` |
+| `GET`  | `/api/v1/schemes/{id}` | Single scheme with full details |
+| `POST` | `/api/v1/applications` | Submit a fresh or renewal application |
+| `GET`  | `/api/v1/applications?studentName=...` | List applications for a student |
+| `GET`  | `/api/v1/applications/{id}` | Fetch one application |
+| `PATCH`| `/api/v1/applications/{id}` | Advance status (e.g. `Institute Verification`, `Approved`, `Payment Credited`) |
+| `GET`  | `/api/v1/admin/keys` | List all API keys (admin only) |
+| `POST` | `/api/v1/admin/keys` | Mint a new API key (admin only) |
+| `DELETE`| `/api/v1/admin/keys?id=...` | Revoke a key (admin only) |
+
+Full docs and a Try-it panel: **`/api-explorer`** in the running app.
+
+### Quick start
+
+1. **Mint a key** (in the running app, click the *API Keys* sidebar item, or via curl):
+   ```bash
+   curl -X POST http://localhost:3000/api/v1/admin/keys \
+     -H "Content-Type: application/json" \
+     -H "X-Admin-Secret: nsp_demo_admin_secret_change_me" \
+     -d '{"label":"My script"}'
+   # → returns { key: {...}, apiKey: "nsp_demo_sk_live_..." }
+   ```
+2. **Use the key** (e.g. submit an application):
+   ```bash
+   curl -X POST http://localhost:3000/api/v1/applications \
+     -H "Content-Type: application/json" \
+     -H "X-API-Key: nsp_demo_sk_live_..." \
+     -d '{
+       "schemeId": "tech-edu-2026",
+       "student": { "fullName": "Priya Sharma", "category": "OBC" },
+       "academic": { "course": "Diploma in Computer Networking" }
+     }'
+   # → returns { application: { id: "NSP-DEMO-2026-XXXXXX", status: "Submitted", ... } }
+   ```
+
+### Demo / safety notes
+
+- All keys are prefixed `nsp_demo_sk_live_` so they cannot be confused with any real production credential.
+- Keys are stored hashed (SHA-256) in `.data/api-store.json`. The raw key is returned **once** at mint time and cannot be retrieved later.
+- Rate limiting: 10 failed authentication attempts per minute per key, then the key is temporarily locked.
+- Storage is a single local JSON file — fine for a demo, **not** for any real workload.
+- No real Aadhaar, bank, or OTP data is accepted. Use the demo values shown in the API Explorer.
+- Set the `ADMIN_SECRET` env var (see `.env.example`) before deploying anywhere shared.
 
 ---
 
