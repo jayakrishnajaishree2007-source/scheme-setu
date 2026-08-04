@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { ApplicationProvider } from "@/context/ApplicationContext";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import { PortalProvider } from "@/context/PortalContext";
 
 export const metadata: Metadata = {
-  title: "Scheme Setu AI — AI Scholarship Application Agent",
+  title:
+    "National Scholarship Demo Portal — Academic Prototype | Ministry of Education",
   description:
-    "Prepare National Scholarship Portal (NSP) scholarship applications through a conversational AI experience — profile collection, document verification, and guided mock submission.",
-  keywords: [
-    "Scheme Setu AI",
-    "Scholarship Agent",
-    "NSP Preparation",
-    "Conversational AI",
-    "Document Verification",
-    "Scholarship Eligibility",
-  ],
+    "An academic demonstration of an NSP-style student scholarship portal. This is a fictional academic prototype — not an official Government of India website.",
 };
 
 export default function RootLayout({
@@ -30,11 +15,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
-      <body className={`${inter.className} bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500/20`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ApplicationProvider>{children}</ApplicationProvider>
-        </ThemeProvider>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <PortalProvider>{children}</PortalProvider>
       </body>
     </html>
   );
