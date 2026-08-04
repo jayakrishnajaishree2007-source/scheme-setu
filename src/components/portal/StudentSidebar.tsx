@@ -12,14 +12,12 @@ const SIDEBAR_ITEMS = [
   { label: "Check Eligibility", href: "/student/eligibility", icon: "check" },
   { label: "Apply for Scholarship", href: "/student/apply", icon: "apply" },
   { label: "My Applications", href: "/student/applications", icon: "list" },
-  { label: "Application Status", href: "/student/applications", icon: "status" },
   { label: "Renewal Application", href: "/student/renewal", icon: "renew" },
   { label: "Documents", href: "/student/documents", icon: "doc" },
   { label: "Payment Status", href: "/student/payment", icon: "pay" },
   { label: "Grievance", href: "/student/grievance", icon: "grievance" },
   { label: "Notifications", href: "/student/notifications", icon: "bell" },
-  { label: "Help &amp; FAQ", href: "/student/help", icon: "help" },
-  { label: "Logout", href: "/student/logout", icon: "logout" },
+  { label: "Help & FAQ", href: "/student/help", icon: "help" },
 ];
 
 export function StudentSidebar({ mobile = false, onClose }: { mobile?: boolean; onClose?: () => void }) {
@@ -27,19 +25,6 @@ export function StudentSidebar({ mobile = false, onClose }: { mobile?: boolean; 
   const router = useRouter();
   const { logout, notifications, student } = usePortal();
   const unreadCount = notifications.filter((n) => !n.read).length;
-
-  const handleClick = (href: string, e: React.MouseEvent) => {
-    if (href === "/student/logout") {
-      e.preventDefault();
-      if (confirm("Are you sure you want to logout?")) {
-        logout();
-        router.push("/student/login");
-        onClose?.();
-      }
-      return;
-    }
-    onClose?.();
-  };
 
   return (
     <aside className="nsp-sidebar w-full">
@@ -91,25 +76,42 @@ export function StudentSidebar({ mobile = false, onClose }: { mobile?: boolean; 
       <div className="nsp-sidebar-section">Main Menu</div>
       <nav>
         {SIDEBAR_ITEMS.map((it) => {
-          const isActive = pathname === it.href;
-          const isLogout = it.icon === "logout";
+          // Highlight "My Applications" on both the list and the [id] detail page
+          const isActive =
+            pathname === it.href ||
+            (it.href === "/student/applications" &&
+              pathname?.startsWith("/student/applications/"));
           const showBadge = it.icon === "bell" && unreadCount > 0;
           return (
             <Link
               key={it.label + it.href}
               href={it.href}
-              onClick={(e) => handleClick(it.href, e)}
-              className={`nsp-sidebar-item ${isActive ? "active" : ""} ${
-                isLogout ? "text-[#b91c1c]" : ""
-              }`}
+              onClick={() => onClose?.()}
+              className={`nsp-sidebar-item ${isActive ? "active" : ""}`}
             >
               <SidebarIcon name={it.icon} />
-              <span>{it.label.replace("&amp;", "&")}</span>
+              <span>{it.label}</span>
               {showBadge && <span className="badge">{unreadCount}</span>}
             </Link>
           );
         })}
       </nav>
+      <div className="border-t border-slate-200 p-2 bg-slate-50">
+        <button
+          onClick={() => {
+            if (confirm("Are you sure you want to logout?")) {
+              logout();
+              router.push("/student/login");
+              onClose?.();
+            }
+          }}
+          className="w-full flex items-center gap-2 px-3 py-2 text-[12.5px] font-semibold text-[#b91c1c] border border-[#fecaca] bg-white hover:bg-red-50 transition-colors"
+          type="button"
+        >
+          <SidebarIcon name="logout" />
+          <span>Logout</span>
+        </button>
+      </div>
       <div className="px-3 py-2 text-[10.5px] text-slate-500 border-t border-slate-200 bg-slate-50">
         <div>OTR: <span className="font-mono">{student.otr}</span></div>
         <div className="mt-0.5">AY: {student.academicYear}</div>

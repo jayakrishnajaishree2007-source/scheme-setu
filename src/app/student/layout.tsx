@@ -25,6 +25,18 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
     }
   }, [hydrated, isAuthenticated, isPublic, router]);
 
+  // While we are rehydrating from localStorage, show a minimal placeholder
+  // to avoid flashing the protected layout to unauthenticated users.
+  if (!hydrated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f1f3f5]">
+        <div className="flex items-center gap-2 text-[12.5px] text-slate-600">
+          <span className="nsp-spinner" /> Loading student portal...
+        </div>
+      </div>
+    );
+  }
+
   // Public student pages (login, register) — no sidebar
   if (isPublic) {
     return (
