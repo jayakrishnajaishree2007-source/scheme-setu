@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+langchain
+langchain-community
+langchain-cohere
+langgraph
+chromadb
+sentence-transformers
+cohere
+httpx
+python-dotenv
+pymupdf

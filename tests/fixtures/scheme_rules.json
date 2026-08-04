@@ -1,0 +1,54 @@
+[
+  {
+    "scheme_id": "test_youth_scheme",
+    "scheme_name": "Test Youth Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {
+      "age": {
+        "min": 18,
+        "max": 40
+      }
+    }
+  },
+  {
+    "scheme_id": "test_farmer_scheme",
+    "scheme_name": "Test Farmer Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {
+      "occupations": ["farmer"],
+      "income": {
+        "max_annual": 250000
+      }
+    }
+  },
+  {
+    "scheme_id": "test_women_scheme",
+    "scheme_name": "Test Women Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {
+      "gender": ["female"]
+    }
+  },
+  {
+    "scheme_id": "test_state_scheme",
+    "scheme_name": "Test State Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {
+      "states": ["Tamil Nadu"]
+    }
+  },
+  {
+    "scheme_id": "test_sc_st_scheme",
+    "scheme_name": "Test SC/ST Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {
+      "categories": ["SC", "ST"]
+    }
+  },
+  {
+    "scheme_id": "test_unrestricted_scheme",
+    "scheme_name": "Test Unrestricted Scheme (TEST FIXTURE ONLY)",
+    "active": true,
+    "rules": {}
+  }
+]
